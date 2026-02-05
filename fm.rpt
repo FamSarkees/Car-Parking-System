@@ -1,0 +1,942 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.61+0 (git sha1 77005b69a, g++ 14.2.0-4ubuntu2~24.04 -fPIC -O3)
+
+-- Executing script file `fm.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/car_parking.v
+Parsing Verilog input from `rtl/car_parking.v' to AST representation.
+verilog frontend filename rtl/car_parking.v
+Generating RTLIL representation for module `\parking_system'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \parking_system
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \parking_system
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/car_parking.v:80$23 in module parking_system.
+Marked 8 switch rules as full_case in process $proc$rtl/car_parking.v:36$7 in module parking_system.
+Marked 2 switch rules as full_case in process $proc$rtl/car_parking.v:25$3 in module parking_system.
+Marked 1 switch rules as full_case in process $proc$rtl/car_parking.v:17$1 in module parking_system.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 6 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset_n in `\parking_system.$proc$rtl/car_parking.v:25$3'.
+Found async reset \reset_n in `\parking_system.$proc$rtl/car_parking.v:17$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\parking_system.$proc$rtl/car_parking.v:80$23'.
+     1/4: $1\HEX_2[6:0]
+     2/4: $1\HEX_1[6:0]
+     3/4: $1\red_tmp[0:0]
+     4/4: $1\green_tmp[0:0]
+Creating decoders for process `\parking_system.$proc$rtl/car_parking.v:36$7'.
+     1/8: $8\next_state[2:0]
+     2/8: $7\next_state[2:0]
+     3/8: $6\next_state[2:0]
+     4/8: $5\next_state[2:0]
+     5/8: $4\next_state[2:0]
+     6/8: $3\next_state[2:0]
+     7/8: $2\next_state[2:0]
+     8/8: $1\next_state[2:0]
+Creating decoders for process `\parking_system.$proc$rtl/car_parking.v:25$3'.
+     1/1: $0\counter_wait[31:0]
+Creating decoders for process `\parking_system.$proc$rtl/car_parking.v:17$1'.
+     1/1: $1\current_state[2:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\parking_system.\next_state' from process `\parking_system.$proc$rtl/car_parking.v:36$7'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\parking_system.\HEX_1' using process `\parking_system.$proc$rtl/car_parking.v:80$23'.
+  created $dff cell `$procdff$127' with positive edge clock.
+Creating register for signal `\parking_system.\HEX_2' using process `\parking_system.$proc$rtl/car_parking.v:80$23'.
+  created $dff cell `$procdff$128' with positive edge clock.
+Creating register for signal `\parking_system.\red_tmp' using process `\parking_system.$proc$rtl/car_parking.v:80$23'.
+  created $dff cell `$procdff$129' with positive edge clock.
+Creating register for signal `\parking_system.\green_tmp' using process `\parking_system.$proc$rtl/car_parking.v:80$23'.
+  created $dff cell `$procdff$130' with positive edge clock.
+Creating register for signal `\parking_system.\counter_wait' using process `\parking_system.$proc$rtl/car_parking.v:25$3'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\parking_system.\current_state' using process `\parking_system.$proc$rtl/car_parking.v:17$1'.
+  created $adff cell `$procdff$140' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\parking_system.$proc$rtl/car_parking.v:80$23'.
+Removing empty process `parking_system.$proc$rtl/car_parking.v:80$23'.
+Found and cleaned up 8 empty switches in `\parking_system.$proc$rtl/car_parking.v:36$7'.
+Removing empty process `parking_system.$proc$rtl/car_parking.v:36$7'.
+Found and cleaned up 1 empty switch in `\parking_system.$proc$rtl/car_parking.v:25$3'.
+Removing empty process `parking_system.$proc$rtl/car_parking.v:25$3'.
+Removing empty process `parking_system.$proc$rtl/car_parking.v:17$1'.
+Cleaned up 10 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+<suppressed ~14 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+Removed 4 unused cells and 41 unused wires.
+<suppressed ~5 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module parking_system...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 76 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Computing hashes of 43 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Computing hashes of 41 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+<suppressed ~105 debug messages>
+Removed a total of 35 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \parking_system..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$105.
+    dead port 2/2 on $mux $procmux$115.
+    dead port 2/2 on $mux $procmux$59.
+    dead port 1/2 on $mux $procmux$67.
+    dead port 2/2 on $mux $procmux$69.
+    dead port 2/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$84.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$96.
+Removed 9 multiplexer ports.
+<suppressed ~28 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \parking_system.
+    New ctrl vector for $pmux cell $procmux$42: { $eq$rtl/car_parking.v:29$5_Y $auto$opt_reduce.cc:137:opt_pmux$144 $auto$opt_reduce.cc:137:opt_pmux$142 }
+    New ctrl vector for $pmux cell $procmux$49: { $procmux$120_CMP $auto$opt_reduce.cc:137:opt_pmux$146 }
+    New ctrl vector for $pmux cell $procmux$35: { $procmux$116_CMP $auto$opt_reduce.cc:137:opt_pmux$148 $procmux$120_CMP $procmux$119_CMP }
+  Optimizing cells in module \parking_system.
+Performed a total of 3 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 36 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Computing hashes of 35 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+Removed 0 unused cells and 45 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \parking_system..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \parking_system.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 35 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell parking_system.$eq$rtl/car_parking.v:29$5 ($eq).
+Removed top 31 bits (of 32) from port B of cell parking_system.$add$rtl/car_parking.v:30$6 ($add).
+Removed top 30 bits (of 32) from port B of cell parking_system.$le$rtl/car_parking.v:46$9 ($le).
+Removed top 1 bits (of 2) from port B of cell parking_system.$eq$rtl/car_parking.v:50$10 ($eq).
+Removed top 1 bits (of 3) from mux cell parking_system.$procmux$64 ($mux).
+Removed top 2 bits (of 3) from mux cell parking_system.$procmux$82 ($mux).
+Removed top 1 bits (of 3) from mux cell parking_system.$procmux$103 ($mux).
+Removed top 2 bits (of 3) from mux cell parking_system.$procmux$113 ($mux).
+Removed top 1 bits (of 3) from port B of cell parking_system.$procmux$120_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell parking_system.$procmux$121_CMP0 ($eq).
+Removed top 2 bits (of 3) from wire parking_system.$2\next_state[2:0].
+Removed top 1 bits (of 3) from wire parking_system.$3\next_state[2:0].
+Removed top 2 bits (of 3) from wire parking_system.$4\next_state[2:0].
+Removed top 1 bits (of 3) from wire parking_system.$7\next_state[2:0].
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 35 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Printing statistics.
+
+=== parking_system ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       43 wires
+      172 wire bits
+       15 public wires
+       64 public wire bits
+       10 ports
+       24 port bits
+       35 cells
+        1   $add
+        2   $adff
+        4   $dff
+        6   $eq
+        1   $le
+        2   $logic_and
+        1   $logic_not
+        7   $mux
+        2   $not
+        5   $pmux
+        4   $reduce_or
+
+2.13. Executing CHECK pass (checking for obvious problems).
+Checking module parking_system...
+Found and reported 0 problems.
+Renaming module parking_system to gold.
+
+3. Executing Liberty frontend: ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+4. Executing Verilog-2005 frontend: netlist/car_parking_netlist.v
+Parsing Verilog input from `netlist/car_parking_netlist.v' to AST representation.
+verilog frontend filename netlist/car_parking_netlist.v
+Generating RTLIL representation for module `\parking_system'.
+Successfully finished Verilog frontend.
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \parking_system
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \parking_system
+Removed 0 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+5.3. Executing FUTURE pass.
+
+5.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+5.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+5.6. Executing CHECK pass (checking for obvious problems).
+Checking module parking_system...
+Found and reported 0 problems.
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 178 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Removed a total of 0 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \parking_system..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \parking_system.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 178 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+5.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+5.7.8. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing OPT pass (performing simple optimizations).
+
+5.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module parking_system.
+
+5.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\parking_system'.
+Computing hashes of 178 cells of `\parking_system'.
+Finding duplicate cells in `\parking_system'.
+Removed a total of 0 cells.
+
+5.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \parking_system..
+
+5.11.4. Finished fast OPT passes.
+
+5.12. Printing statistics.
+
+=== parking_system ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      108 wires
+      195 wire bits
+      108 public wires
+      195 public wire bits
+       10 ports
+       24 port bits
+      178 cells
+       22   sky130_fd_sc_hd__a21oi_1
+        1   sky130_fd_sc_hd__a31oi_1
+        5   sky130_fd_sc_hd__and2_0
+        6   sky130_fd_sc_hd__and3_1
+        8   sky130_fd_sc_hd__and4_1
+        6   sky130_fd_sc_hd__clkinv_1
+       36   sky130_fd_sc_hd__dfrtp_1
+        1   sky130_fd_sc_hd__dfstp_2
+       11   sky130_fd_sc_hd__edfxtp_1
+        3   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        5   sky130_fd_sc_hd__nand2_1
+        4   sky130_fd_sc_hd__nand2b_1
+        1   sky130_fd_sc_hd__nand3_1
+        3   sky130_fd_sc_hd__nand4_1
+       15   sky130_fd_sc_hd__nor2_1
+       15   sky130_fd_sc_hd__nor3_1
+        1   sky130_fd_sc_hd__nor3b_1
+        8   sky130_fd_sc_hd__nor4_1
+        1   sky130_fd_sc_hd__o211ai_1
+       24   sky130_fd_sc_hd__o21ai_0
+        1   sky130_fd_sc_hd__o31ai_1
+        1   sky130_fd_sc_hd__or3_1
+
+5.13. Executing CHECK pass (checking for obvious problems).
+Checking module parking_system...
+Found and reported 0 problems.
+Renaming module parking_system to gate.
+
+6. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: GREEN_LED_gold (\green_tmp_gold), GREEN_LED_gate (\green_tmp_gate) -> GREEN_LED
+Presumably equivalent wires: HEX_1_gold (\HEX_1_gold), HEX_1_gate ({ \HEX_1_gate [5] \HEX_1_gate [5:4] \HEX_1_gate [5] \HEX_1_gate [2] 1'1 \HEX_1_gate [5] }) -> HEX_1
+Presumably equivalent wires: HEX_2_gold (\HEX_2_gold), HEX_2_gate ({ \HEX_2_gate [6:1] \HEX_2_gate [5] }) -> HEX_2
+Presumably equivalent wires: RED_LED_gold (\red_tmp_gold), RED_LED_gate (\red_tmp_gate) -> RED_LED
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: counter_wait_gold (\counter_wait_gold), counter_wait_gate (\counter_wait_gate) -> counter_wait
+Presumably equivalent wires: green_tmp_gold (\green_tmp_gold), green_tmp_gate (\green_tmp_gate) -> green_tmp
+Presumably equivalent wires: password_1_gold (\password_1_gold), password_1_gate (\password_1_gate) -> password_1
+Presumably equivalent wires: password_2_gold (\password_2_gold), password_2_gate (\password_2_gate) -> password_2
+Presumably equivalent wires: red_tmp_gold (\red_tmp_gold), red_tmp_gate (\red_tmp_gate) -> red_tmp
+Presumably equivalent wires: reset_n_gold (\reset_n_gold), reset_n_gate (\reset_n_gate) -> reset_n
+Presumably equivalent wires: sensor_entrance_gold (\sensor_entrance_gold), sensor_entrance_gate (\sensor_entrance_gate) -> sensor_entrance
+Presumably equivalent wires: sensor_exit_gold (\sensor_exit_gold), sensor_exit_gate (\sensor_exit_gate) -> sensor_exit
+Changing input A of cell _098__gate (sky130_fd_sc_hd__clkinv_1): \counter_wait_gate [20] -> \counter_wait [20]
+Changing input A of cell _099__gate (sky130_fd_sc_hd__clkinv_1): \counter_wait_gate [19] -> \counter_wait [19]
+Changing input A of cell _107__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [18] -> \counter_wait [18]
+Changing input B of cell _107__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [19] -> \counter_wait [19]
+Changing input C of cell _107__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [16] -> \counter_wait [16]
+Changing input D of cell _107__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input A of cell _108__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [22] -> \counter_wait [22]
+Changing input B of cell _108__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [23] -> \counter_wait [23]
+Changing input C of cell _108__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [20] -> \counter_wait [20]
+Changing input D of cell _108__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input A of cell _109__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [26] -> \counter_wait [26]
+Changing input B of cell _109__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input C of cell _109__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input D of cell _109__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [25] -> \counter_wait [25]
+Changing input A of cell _110__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input B of cell _110__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [31] -> \counter_wait [31]
+Changing input C of cell _110__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [28] -> \counter_wait [28]
+Changing input D of cell _110__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input A of cell _112__gate (sky130_fd_sc_hd__nor2_1): \counter_wait_gate [2] -> \counter_wait [2]
+Changing input B of cell _112__gate (sky130_fd_sc_hd__nor2_1): \counter_wait_gate [3] -> \counter_wait [3]
+Changing input A of cell _113__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [6] -> \counter_wait [6]
+Changing input B of cell _113__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [7] -> \counter_wait [7]
+Changing input C of cell _113__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [4] -> \counter_wait [4]
+Changing input D of cell _113__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input A of cell _114__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [10] -> \counter_wait [10]
+Changing input B of cell _114__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input C of cell _114__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input D of cell _114__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [9] -> \counter_wait [9]
+Changing input A of cell _115__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [14] -> \counter_wait [14]
+Changing input B of cell _115__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [15] -> \counter_wait [15]
+Changing input C of cell _115__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [12] -> \counter_wait [12]
+Changing input D of cell _115__gate (sky130_fd_sc_hd__nor4_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input A1 of cell _134__gate (sky130_fd_sc_hd__o21ai_0): \red_tmp_gate -> \red_tmp
+Changing input B of cell _135__gate (sky130_fd_sc_hd__nor2_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input A1 of cell _136__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input A2 of cell _136__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input A1 of cell _137__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input A2 of cell _137__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input A of cell _138__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [2] -> \counter_wait [2]
+Changing input B of cell _138__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input C of cell _138__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input A1 of cell _139__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input A2 of cell _139__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input B1 of cell _139__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [2] -> \counter_wait [2]
+Changing input A of cell _141__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [2] -> \counter_wait [2]
+Changing input B of cell _141__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [3] -> \counter_wait [3]
+Changing input C of cell _141__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input D of cell _141__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input A1 of cell _142__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [3] -> \counter_wait [3]
+Changing input A of cell _144__gate (sky130_fd_sc_hd__and2_0): \counter_wait_gate [4] -> \counter_wait [4]
+Changing input A1 of cell _145__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [4] -> \counter_wait [4]
+Changing input A1 of cell _147__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input A1 of cell _148__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input A of cell _149__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [6] -> \counter_wait [6]
+Changing input B of cell _149__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [4] -> \counter_wait [4]
+Changing input C of cell _149__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input A1 of cell _150__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input B1 of cell _150__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [6] -> \counter_wait [6]
+Changing input A of cell _152__gate (sky130_fd_sc_hd__and2_0): \counter_wait_gate [7] -> \counter_wait [7]
+Changing input A1 of cell _153__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [7] -> \counter_wait [7]
+Changing input A1 of cell _155__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input A1 of cell _156__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input A of cell _157__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [7] -> \counter_wait [7]
+Changing input B of cell _157__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input C of cell _157__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [9] -> \counter_wait [9]
+Changing input A1 of cell _158__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input B1 of cell _158__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [9] -> \counter_wait [9]
+Changing input A of cell _160__gate (sky130_fd_sc_hd__and2_0): \counter_wait_gate [10] -> \counter_wait [10]
+Changing input A1 of cell _161__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [10] -> \counter_wait [10]
+Changing input A1 of cell _163__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input A1 of cell _164__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input A of cell _165__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [12] -> \counter_wait [12]
+Changing input B of cell _165__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [10] -> \counter_wait [10]
+Changing input C of cell _165__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input A1 of cell _166__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input B1 of cell _166__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [12] -> \counter_wait [12]
+Changing input A1 of cell _168__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input A1 of cell _169__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input A of cell _170__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [14] -> \counter_wait [14]
+Changing input B of cell _170__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input A1 of cell _171__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input B1 of cell _171__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [14] -> \counter_wait [14]
+Changing input A of cell _173__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [14] -> \counter_wait [14]
+Changing input B of cell _173__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [15] -> \counter_wait [15]
+Changing input C of cell _173__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input A1 of cell _174__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [15] -> \counter_wait [15]
+Changing input A of cell _176__gate (sky130_fd_sc_hd__and2_0): \counter_wait_gate [16] -> \counter_wait [16]
+Changing input A1 of cell _177__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [16] -> \counter_wait [16]
+Changing input A1 of cell _179__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input A1 of cell _180__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input A of cell _181__gate (sky130_fd_sc_hd__nand4_1): \counter_wait_gate [18] -> \counter_wait [18]
+Changing input B of cell _181__gate (sky130_fd_sc_hd__nand4_1): \counter_wait_gate [16] -> \counter_wait [16]
+Changing input C of cell _181__gate (sky130_fd_sc_hd__nand4_1): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input A1 of cell _182__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input B1 of cell _182__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [18] -> \counter_wait [18]
+Changing input A1 of cell _189__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [20] -> \counter_wait [20]
+Changing input A1 of cell _191__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input A1 of cell _192__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input A of cell _193__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [22] -> \counter_wait [22]
+Changing input B of cell _193__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input A1 of cell _194__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input B1 of cell _194__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [22] -> \counter_wait [22]
+Changing input A of cell _196__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [22] -> \counter_wait [22]
+Changing input B of cell _196__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [23] -> \counter_wait [23]
+Changing input C of cell _196__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input A1 of cell _197__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [23] -> \counter_wait [23]
+Changing input A1 of cell _199__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input A1 of cell _200__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input A of cell _201__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input B of cell _201__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [25] -> \counter_wait [25]
+Changing input A1 of cell _202__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input B1 of cell _202__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [25] -> \counter_wait [25]
+Changing input A of cell _204__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [26] -> \counter_wait [26]
+Changing input B of cell _204__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input C of cell _204__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [25] -> \counter_wait [25]
+Changing input A1 of cell _205__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [26] -> \counter_wait [26]
+Changing input A1 of cell _207__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input A1 of cell _208__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input A of cell _209__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [28] -> \counter_wait [28]
+Changing input B of cell _209__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input A1 of cell _210__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input B1 of cell _210__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [28] -> \counter_wait [28]
+Changing input A1 of cell _212__gate (sky130_fd_sc_hd__o21ai_0): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input A1 of cell _213__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input A of cell _214__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input B of cell _214__gate (sky130_fd_sc_hd__and3_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input A1 of cell _215__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input B1 of cell _215__gate (sky130_fd_sc_hd__a21oi_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input A of cell _217__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input B of cell _217__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [31] -> \counter_wait [31]
+Changing input C of cell _217__gate (sky130_fd_sc_hd__and4_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input A1 of cell _218__gate (sky130_fd_sc_hd__a31oi_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input A2 of cell _218__gate (sky130_fd_sc_hd__a31oi_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input B1 of cell _218__gate (sky130_fd_sc_hd__a31oi_1): \counter_wait_gate [31] -> \counter_wait [31]
+Changing input B of cell _221__gate (sky130_fd_sc_hd__nor3b_1): \green_tmp_gate -> \green_tmp
+Changing input Q of cell _224__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_1_gate [2] -> \HEX_1 [2]
+Changing input Q of cell _225__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_1_gate [4] -> \HEX_1 [4]
+Changing input Q of cell _226__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_1_gate [5] -> \HEX_1 [6]
+Changing input Q of cell _227__gate (sky130_fd_sc_hd__edfxtp_1): \green_tmp_gate -> \green_tmp
+Changing input Q of cell _228__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [1] -> \HEX_2 [1]
+Changing input Q of cell _229__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [2] -> \HEX_2 [2]
+Changing input Q of cell _230__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [3] -> \HEX_2 [3]
+Changing input Q of cell _231__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [4] -> \HEX_2 [4]
+Changing input Q of cell _232__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [5] -> \HEX_2 [5]
+Changing input Q of cell _233__gate (sky130_fd_sc_hd__edfxtp_1): \HEX_2_gate [6] -> \HEX_2 [6]
+Changing input Q of cell _234__gate (sky130_fd_sc_hd__edfxtp_1): \red_tmp_gate -> \red_tmp
+Changing input Q of cell _240__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [0] -> \counter_wait [0]
+Changing input Q of cell _241__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [1] -> \counter_wait [1]
+Changing input Q of cell _242__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [2] -> \counter_wait [2]
+Changing input Q of cell _243__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [3] -> \counter_wait [3]
+Changing input Q of cell _244__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [4] -> \counter_wait [4]
+Changing input Q of cell _245__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [5] -> \counter_wait [5]
+Changing input Q of cell _246__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [6] -> \counter_wait [6]
+Changing input Q of cell _247__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [7] -> \counter_wait [7]
+Changing input Q of cell _248__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [8] -> \counter_wait [8]
+Changing input Q of cell _249__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [9] -> \counter_wait [9]
+Changing input Q of cell _250__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [10] -> \counter_wait [10]
+Changing input Q of cell _251__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [11] -> \counter_wait [11]
+Changing input Q of cell _252__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [12] -> \counter_wait [12]
+Changing input Q of cell _253__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [13] -> \counter_wait [13]
+Changing input Q of cell _254__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [14] -> \counter_wait [14]
+Changing input Q of cell _255__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [15] -> \counter_wait [15]
+Changing input Q of cell _256__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [16] -> \counter_wait [16]
+Changing input Q of cell _257__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [17] -> \counter_wait [17]
+Changing input Q of cell _258__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [18] -> \counter_wait [18]
+Changing input Q of cell _259__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [19] -> \counter_wait [19]
+Changing input Q of cell _260__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [20] -> \counter_wait [20]
+Changing input Q of cell _261__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [21] -> \counter_wait [21]
+Changing input Q of cell _262__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [22] -> \counter_wait [22]
+Changing input Q of cell _263__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [23] -> \counter_wait [23]
+Changing input Q of cell _264__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [24] -> \counter_wait [24]
+Changing input Q of cell _265__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [25] -> \counter_wait [25]
+Changing input Q of cell _266__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [26] -> \counter_wait [26]
+Changing input Q of cell _267__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [27] -> \counter_wait [27]
+Changing input Q of cell _268__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [28] -> \counter_wait [28]
+Changing input Q of cell _269__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [29] -> \counter_wait [29]
+Changing input Q of cell _270__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [30] -> \counter_wait [30]
+Changing input Q of cell _271__gate (sky130_fd_sc_hd__dfrtp_1): \counter_wait_gate [31] -> \counter_wait [31]
+Changing input A of cell $le$rtl/car_parking.v:46$9_gold ($le): \counter_wait_gold -> \counter_wait
+Changing input A of cell $not$rtl/car_parking.v:101$25_gold ($not): \green_tmp_gold -> \green_tmp
+Changing input A of cell $not$rtl/car_parking.v:108$26_gold ($not): \red_tmp_gold -> \red_tmp
+Changing input A of cell $procmux$28_gold ($pmux): \HEX_2_gold -> { \HEX_2 [6:1] \HEX_2 [5] }
+Changing input A of cell $procmux$35_gold ($pmux): \HEX_1_gold -> { \HEX_1 [6] \HEX_1 [6] \HEX_1 [4] \HEX_1 [6] \HEX_1 [2] 1'1 \HEX_1 [6] }
+Changing input A of cell $procmux$42_gold ($pmux): \red_tmp_gold -> \red_tmp
+Changing input A of cell $procmux$49_gold ($pmux): \green_tmp_gold -> \green_tmp
+Changing input A of cell $add$rtl/car_parking.v:30$6_gold ($add): \counter_wait_gold -> \counter_wait
+Setting undriven nets to undef: \red_tmp_gate
+Setting undriven nets to undef: \green_tmp_gate
+Setting undriven nets to undef: \counter_wait_gate
+Setting undriven nets to undef: \HEX_2_gate [6:1]
+Setting undriven nets to undef: \HEX_1_gate [2]
+Setting undriven nets to undef: \HEX_1_gate [5:4]
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+7.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+8. Executing ASYNC2SYNC pass.
+Replacing equiv.$procdff$135_gold ($adff): ARST=\reset_n_gold, D=$0\counter_wait[31:0]_gold, Q=\counter_wait_gold
+Replacing equiv.$procdff$140_gold ($adff): ARST=\reset_n_gold, D=\next_state_gold, Q=\current_state_gold
+
+9. Executing PROC pass (convert processes to netlists).
+
+9.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.4. Executing PROC_INIT pass (extract init attributes).
+
+9.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 265 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Computing hashes of 263 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 263 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$135_gold ($sdff) from module equiv (D = $add$rtl/car_parking.v:30$6_Y_gold, Q = $auto$async2sync.cc:234:execute$203, rval = 0).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 263 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing MEMORY pass.
+
+11.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+11.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+11.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+11.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+11.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+11.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+11.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+11.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+11.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+11.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 263 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \equiv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \equiv.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\equiv'.
+Computing hashes of 263 cells of `\equiv'.
+Finding duplicate cells in `\equiv'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module equiv.
+
+12.9. Finished fast OPT passes. (There is nothing left to do.)
+
+13. Executing EQUIV_SIMPLE pass.
+Found 48 unproven $equiv cells (5 groups) in equiv:
+ Grouping SAT models for \HEX_1:
+  Trying to prove $equiv for \HEX_1 [0]: failed.
+  Trying to prove $equiv for \HEX_1 [1]: failed.
+  Trying to prove $equiv for \HEX_1 [2]: failed.
+  Trying to prove $equiv for \HEX_1 [3]: failed.
+  Trying to prove $equiv for \HEX_1 [4]: failed.
+  Trying to prove $equiv for \HEX_1 [5]: failed.
+  Trying to prove $equiv for \HEX_1 [6]: failed.
+ Grouping SAT models for \HEX_2:
+  Trying to prove $equiv for \HEX_2 [0]: failed.
+  Trying to prove $equiv for \HEX_2 [1]: failed.
+  Trying to prove $equiv for \HEX_2 [2]: failed.
+  Trying to prove $equiv for \HEX_2 [3]: failed.
+  Trying to prove $equiv for \HEX_2 [4]: failed.
+  Trying to prove $equiv for \HEX_2 [5]: failed.
+  Trying to prove $equiv for \HEX_2 [6]: failed.
+ Grouping SAT models for \counter_wait:
+  Trying to prove $equiv for \counter_wait [0]: failed.
+  Trying to prove $equiv for \counter_wait [1]: failed.
+  Trying to prove $equiv for \counter_wait [2]: failed.
+  Trying to prove $equiv for \counter_wait [3]: failed.
+  Trying to prove $equiv for \counter_wait [4]: failed.
+  Trying to prove $equiv for \counter_wait [5]: failed.
+  Trying to prove $equiv for \counter_wait [6]: failed.
+  Trying to prove $equiv for \counter_wait [7]: failed.
+  Trying to prove $equiv for \counter_wait [8]: failed.
+  Trying to prove $equiv for \counter_wait [9]: failed.
+  Trying to prove $equiv for \counter_wait [10]: failed.
+  Trying to prove $equiv for \counter_wait [11]: failed.
+  Trying to prove $equiv for \counter_wait [12]: failed.
+  Trying to prove $equiv for \counter_wait [13]: failed.
+  Trying to prove $equiv for \counter_wait [14]: failed.
+  Trying to prove $equiv for \counter_wait [15]: failed.
+  Trying to prove $equiv for \counter_wait [16]: failed.
+  Trying to prove $equiv for \counter_wait [17]: failed.
+  Trying to prove $equiv for \counter_wait [18]: failed.
+  Trying to prove $equiv for \counter_wait [19]: failed.
+  Trying to prove $equiv for \counter_wait [20]: failed.
+  Trying to prove $equiv for \counter_wait [21]: failed.
+  Trying to prove $equiv for \counter_wait [22]: failed.
+  Trying to prove $equiv for \counter_wait [23]: failed.
+  Trying to prove $equiv for \counter_wait [24]: failed.
+  Trying to prove $equiv for \counter_wait [25]: failed.
+  Trying to prove $equiv for \counter_wait [26]: failed.
+  Trying to prove $equiv for \counter_wait [27]: failed.
+  Trying to prove $equiv for \counter_wait [28]: failed.
+  Trying to prove $equiv for \counter_wait [29]: failed.
+  Trying to prove $equiv for \counter_wait [30]: failed.
+  Trying to prove $equiv for \counter_wait [31]: failed.
+  Trying to prove $equiv for \red_tmp: failed.
+  Trying to prove $equiv for \green_tmp: failed.
+Proved 0 previously unproven $equiv cells.
+
+14. Executing EQUIV_STATUS pass.
+Found 48 $equiv cells in equiv:
+  Of those cells 0 are proven and 48 are unproven.
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$154: \HEX_1_gold [0] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$155: \HEX_1_gold [1] 1'1
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$156: \HEX_1_gold [2] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$157: \HEX_1_gold [3] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$158: \HEX_1_gold [4] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$159: \HEX_1_gold [5] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$160: \HEX_1_gold [6] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$161: \HEX_2_gold [0] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$162: \HEX_2_gold [1] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$163: \HEX_2_gold [2] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$164: \HEX_2_gold [3] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$165: \HEX_2_gold [4] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$166: \HEX_2_gold [5] 1'x
+  Unproven $equiv $auto$equiv_make.cc:257:find_same_wires$167: \HEX_2_gold [6] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$169: \counter_wait_gold [0] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$170: \counter_wait_gold [1] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$171: \counter_wait_gold [2] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$172: \counter_wait_gold [3] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$173: \counter_wait_gold [4] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$174: \counter_wait_gold [5] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$175: \counter_wait_gold [6] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$176: \counter_wait_gold [7] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$177: \counter_wait_gold [8] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$178: \counter_wait_gold [9] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$179: \counter_wait_gold [10] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$180: \counter_wait_gold [11] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$181: \counter_wait_gold [12] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$182: \counter_wait_gold [13] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$183: \counter_wait_gold [14] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$184: \counter_wait_gold [15] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$185: \counter_wait_gold [16] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$186: \counter_wait_gold [17] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$187: \counter_wait_gold [18] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$188: \counter_wait_gold [19] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$189: \counter_wait_gold [20] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$190: \counter_wait_gold [21] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$191: \counter_wait_gold [22] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$192: \counter_wait_gold [23] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$193: \counter_wait_gold [24] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$194: \counter_wait_gold [25] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$195: \counter_wait_gold [26] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$196: \counter_wait_gold [27] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$197: \counter_wait_gold [28] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$198: \counter_wait_gold [29] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$199: \counter_wait_gold [30] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$200: \counter_wait_gold [31] 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$201: \green_tmp_gold 1'x
+  Unproven $equiv $auto$equiv_make.cc:294:find_same_wires$202: \red_tmp_gold 1'x
+Found a total of 48 unproven $equiv cells.

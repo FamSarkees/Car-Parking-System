@@ -1,0 +1,50 @@
+# 1️⃣ Rading Design
+read_verilog rtl/car_parking.v
+
+# 2️⃣ Hierarchy check
+hierarchy -check -top parking_system
+
+# 3️⃣ Synthesis
+synth -top parking_system
+
+# 4️⃣ Processing 
+proc
+opt
+fsm
+opt
+memory
+opt
+techmap
+opt
+
+# 5️⃣ Map gates على مكتبة Sky130
+# Map FFs to library
+dfflibmap -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt
+
+# Map gates على مكتبة Sky130
+# Map combinational logic
+abc -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt
+
+
+abc -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__max.tlef
+abc -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef
+
+opt
+
+
+
+# 6️⃣ Stats & Reports 
+stat -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Reports
+tee -o reports/area_cells.rpt stat -liberty ../../PDK/open_pdks/sky130/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+tee -o reports/ff_count.rpt select -count t:sky130_fd_sc_hd__df*
+tee -o reports/check_design.rpt check
+
+# 7️⃣ Export netlist
+write_verilog netlist/car_parking_netlist.v
+write_blif netlist/car_parking_netlist.blif
+write_json netlist/car_parking_netlist.json
+
